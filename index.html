@@ -1,0 +1,1708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="[Company Name] — Premium all-in-one family protection. Life, funeral, income, mortgage, and legacy coverage combined into one comprehensive protection package. Get your personalized quote today.">
+    <meta name="theme-color" content="#0a0e17">
+    <meta name="robots" content="index, follow">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+    <title>[Company Name] — Complete Family Protection | All-in-One Coverage</title>
+    <style>
+        :root {
+            --base: #0a0e17;
+            --base-deep: #060910;
+            --surface: #111620;
+            --surface-elevated: #181d2a;
+            --gold: #c9a96e;
+            --gold-light: #d4b87a;
+            --gold-dim: #a88b52;
+            --gold-glow: rgba(201, 169, 110, 0.25);
+            --gold-soft: rgba(201, 169, 110, 0.08);
+            --text-primary: #f0ede8;
+            --text-secondary: #b8b0a4;
+            --text-muted: #7a7368;
+            --glass-bg: rgba(255, 255, 255, 0.025);
+            --glass-border: rgba(255, 255, 255, 0.07);
+            --glass-border-hover: rgba(201, 169, 110, 0.25);
+            --glass-blur: 24px;
+            --radius-sm: 8px;
+            --radius-md: 14px;
+            --radius-lg: 22px;
+            --radius-xl: 28px;
+            --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 32px rgba(0, 0, 0, 0.35);
+            --shadow-elevated: 0 2px 4px rgba(0, 0, 0, 0.5), 0 16px 48px rgba(0, 0, 0, 0.45);
+            --shadow-glow: 0 0 60px rgba(201, 169, 110, 0.12), 0 0 120px rgba(201, 169, 110, 0.05);
+            --transition-smooth: cubic-bezier(0.25, 0.1, 0.25, 1);
+            --transition-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+            --transition-out: cubic-bezier(0.55, 0, 1, 0.45);
+            --font-heading: 'Playfair Display', Georgia, 'Times New Roman', serif;
+            --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            --container-max: 1200px;
+            --nav-height: 72px;
+        }
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            text-rendering: optimizeLegibility;
+        }
+        body {
+            font-family: var(--font-body);
+            background-color: var(--base);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+            -webkit-tap-highlight-color: transparent;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+        /* Canvas Particle Layer */
+        #particle-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.55;
+        }
+        /* Scroll Progress Bar */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), var(--gold-light), var(--gold));
+            z-index: 1000;
+            transition: width 0.1s linear;
+            border-radius: 0 2px 2px 0;
+        }
+        /* Navigation */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 900;
+            height: var(--nav-height);
+            transition: all 0.4s var(--transition-smooth);
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .nav.scrolled {
+            background: rgba(10, 14, 23, 0.82);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+        }
+        .nav-logo {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            letter-spacing: -0.02em;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            z-index: 901;
+        }
+        .nav-logo-mark {
+            width: 36px;
+            height: 36px;
+            border-radius: var(--radius-sm);
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-heading);
+            font-weight: 700;
+            color: #1a1a1a;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+        /* PLACEHOLDER: Replace nav-logo-mark with actual company logo SVG/IMG */
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2.25rem;
+            align-items: center;
+        }
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 0.01em;
+            transition: color 0.3s;
+            position: relative;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1.5px;
+            background: var(--gold);
+            transition: width 0.35s var(--transition-smooth);
+            border-radius: 2px;
+        }
+        .nav-links a:hover,
+        .nav-links a:focus-visible {
+            color: var(--text-primary);
+        }
+        .nav-links a:hover::after,
+        .nav-links a:focus-visible::after {
+            width: 100%;
+        }
+        .nav-cta {
+            background: transparent;
+            border: 1px solid var(--gold-dim);
+            color: var(--gold-light);
+            padding: 0.6rem 1.4rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.35s var(--transition-smooth);
+            text-decoration: none;
+            letter-spacing: 0.02em;
+            white-space: nowrap;
+        }
+        .nav-cta:hover {
+            background: var(--gold);
+            color: #1a1a1a;
+            border-color: var(--gold);
+            box-shadow: 0 0 28px var(--gold-glow);
+        }
+        .nav-mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            z-index: 901;
+            padding: 8px;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .nav-mobile-toggle span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: var(--text-primary);
+            border-radius: 2px;
+            transition: all 0.3s var(--transition-smooth);
+        }
+        .nav-mobile-toggle.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+        .nav-mobile-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+        .nav-mobile-toggle.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+        @media (max-width: 860px) {
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 300px;
+                height: 100vh;
+                background: rgba(17, 22, 32, 0.97);
+                backdrop-filter: blur(30px);
+                -webkit-backdrop-filter: blur(30px);
+                flex-direction: column;
+                padding: 6rem 2rem 2rem;
+                gap: 1.75rem;
+                transition: right 0.4s var(--transition-smooth);
+                border-left: 1px solid var(--glass-border);
+                z-index: 899;
+            }
+            .nav-links.active {
+                right: 0;
+            }
+            .nav-mobile-toggle {
+                display: flex;
+            }
+            .nav-cta.desktop-only {
+                display: none;
+            }
+        }
+        @media (min-width: 861px) {
+            .nav-cta.mobile-only {
+                display: none;
+            }
+        }
+        /* Hero Section */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 6rem 2rem 4rem;
+            overflow: hidden;
+            z-index: 1;
+        }
+        .hero-bg-glow {
+            position: absolute;
+            width: 700px;
+            height: 700px;
+            border-radius: 50%;
+            filter: blur(180px);
+            opacity: 0.18;
+            pointer-events: none;
+            z-index: -1;
+        }
+        .hero-bg-glow.g1 {
+            top: -200px;
+            left: -150px;
+            background: radial-gradient(circle, rgba(201, 169, 110, 0.6) 0%, transparent 70%);
+            animation: floatGlow 12s ease-in-out infinite;
+        }
+        .hero-bg-glow.g2 {
+            bottom: -250px;
+            right: -100px;
+            background: radial-gradient(circle, rgba(180, 160, 200, 0.35) 0%, transparent 70%);
+            animation: floatGlow 16s ease-in-out infinite reverse;
+        }
+        @keyframes floatGlow {
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+            25% {
+                transform: translate(40px, -30px) scale(1.08);
+            }
+            50% {
+                transform: translate(-20px, 25px) scale(0.94);
+            }
+            75% {
+                transform: translate(-35px, -20px) scale(1.05);
+            }
+        }
+        .hero-inner {
+            max-width: var(--container-max);
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            z-index: 2;
+        }
+        @media (max-width: 860px) {
+            .hero-inner {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 2.5rem;
+            }
+            .hero {
+                padding: 5rem 1.25rem 3rem;
+                min-height: auto;
+            }
+        }
+        .hero-content {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 50px;
+            padding: 0.45rem 1.1rem;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--gold-light);
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            width: fit-content;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        @media (max-width: 860px) {
+            .hero-badge {
+                margin: 0 auto;
+            }
+        }
+        .hero-badge-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--gold);
+            animation: pulseDot 2s ease-in-out infinite;
+        }
+        @keyframes pulseDot {
+            0%,
+            100% {
+                box-shadow: 0 0 0 0 rgba(201, 169, 110, 0.7);
+            }
+            50% {
+                box-shadow: 0 0 0 10px rgba(201, 169, 110, 0);
+            }
+        }
+        .hero-title {
+            font-family: var(--font-heading);
+            font-size: clamp(2.6rem, 5.5vw, 4rem);
+            font-weight: 600;
+            line-height: 1.12;
+            letter-spacing: -0.025em;
+            color: var(--text-primary);
+        }
+        .hero-title em {
+            font-style: italic;
+            color: var(--gold-light);
+            position: relative;
+        }
+        .hero-title em::after {
+            content: '';
+            position: absolute;
+            bottom: 2px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold-dim), transparent);
+            border-radius: 2px;
+        }
+        .hero-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            max-width: 440px;
+            line-height: 1.7;
+            font-weight: 400;
+        }
+        @media (max-width: 860px) {
+            .hero-subtitle {
+                max-width: 100%;
+                margin: 0 auto;
+            }
+        }
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        @media (max-width: 860px) {
+            .hero-actions {
+                justify-content: center;
+            }
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.9rem 2rem;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            text-decoration: none;
+            letter-spacing: 0.015em;
+            transition: all 0.4s var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+            font-family: var(--font-body);
+            white-space: nowrap;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            color: #1a1a1a;
+            box-shadow: 0 4px 20px rgba(201, 169, 110, 0.25);
+            border: none;
+        }
+        .btn-primary:hover {
+            box-shadow: 0 8px 36px rgba(201, 169, 110, 0.4);
+            transform: translateY(-2px);
+        }
+        .btn-primary:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 12px rgba(201, 169, 110, 0.2);
+        }
+        .btn-ghost {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: var(--text-primary);
+        }
+        .btn-ghost:hover {
+            border-color: var(--gold-dim);
+            color: var(--gold-light);
+            background: var(--gold-soft);
+        }
+        .btn-magnetic {
+            transition: transform 0.15s ease-out, box-shadow 0.4s var(--transition-smooth), background 0.4s var(--transition-smooth);
+        }
+        .hero-visual {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .hero-card-stack {
+            position: relative;
+            width: 100%;
+            max-width: 420px;
+            aspect-ratio: 3.2/4;
+            perspective: 800px;
+        }
+        @media (max-width: 860px) {
+            .hero-card-stack {
+                max-width: 300px;
+                margin: 0 auto;
+            }
+        }
+        .hero-card {
+            position: absolute;
+            inset: 0;
+            border-radius: var(--radius-lg);
+            background: var(--surface-elevated);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--shadow-card);
+            padding: 2rem 1.75rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            transition: all 0.5s var(--transition-smooth);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+        .hero-card.card-back {
+            transform: rotateY(6deg) rotateX(-3deg) translateZ(-20px) scale(0.92);
+            opacity: 0.5;
+            z-index: 1;
+            top: 18px;
+            left: 22px;
+            background: var(--surface);
+            border-color: rgba(255, 255, 255, 0.04);
+        }
+        .hero-card.card-front {
+            z-index: 2;
+            background: linear-gradient(160deg, rgba(24, 29, 42, 0.95), rgba(17, 22, 32, 0.98));
+            border: 1px solid rgba(201, 169, 110, 0.2);
+            box-shadow: var(--shadow-elevated), var(--shadow-glow);
+        }
+        .hero-card-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: var(--radius-sm);
+            background: var(--gold-soft);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+        .hero-card-title {
+            font-family: var(--font-heading);
+            font-size: 1.35rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            color: var(--text-primary);
+        }
+        .hero-card-features {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+        .hero-card-features li {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .hero-card-features li::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--gold);
+            flex-shrink: 0;
+        }
+        .hero-card-badge {
+            display: inline-block;
+            background: var(--gold);
+            color: #1a1a1a;
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 0.25rem 0.7rem;
+            border-radius: 50px;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            width: fit-content;
+        }
+        /* Floating badges around hero card */
+        .floating-badge {
+            position: absolute;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 50px;
+            padding: 0.4rem 1rem;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            white-space: nowrap;
+            z-index: 3;
+            pointer-events: none;
+            animation: bobFloat 5s ease-in-out infinite;
+        }
+        .floating-badge.fb1 {
+            top: -16px;
+            right: -30px;
+            animation-delay: 0s;
+        }
+        .floating-badge.fb2 {
+            bottom: 40px;
+            left: -40px;
+            animation-delay: 2.2s;
+        }
+        .floating-badge.fb3 {
+            bottom: -10px;
+            right: -20px;
+            animation-delay: 4s;
+            font-size: 0.7rem;
+        }
+        @keyframes bobFloat {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            30% {
+                transform: translateY(-10px);
+            }
+            60% {
+                transform: translateY(4px);
+            }
+        }
+        @media (max-width: 860px) {
+            .floating-badge.fb1 {
+                right: -10px;
+                top: -20px;
+            }
+            .floating-badge.fb2 {
+                left: -10px;
+                bottom: 30px;
+            }
+            .floating-badge.fb3 {
+                right: -5px;
+                bottom: -16px;
+            }
+        }
+        /* Trust Bar */
+        .trust-bar {
+            border-top: 1px solid var(--glass-border);
+            border-bottom: 1px solid var(--glass-border);
+            background: rgba(17, 22, 32, 0.5);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 1.75rem 2rem;
+            z-index: 2;
+            position: relative;
+        }
+        .trust-bar-inner {
+            max-width: var(--container-max);
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+        }
+        .trust-stat {
+            text-align: center;
+        }
+        .trust-stat-value {
+            font-family: var(--font-heading);
+            font-size: 2rem;
+            font-weight: 600;
+            color: var(--gold-light);
+            letter-spacing: -0.02em;
+        }
+        .trust-stat-label {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+        }
+        .trust-divider {
+            width: 1px;
+            height: 36px;
+            background: var(--glass-border);
+            border-radius: 1px;
+        }
+        @media (max-width: 600px) {
+            .trust-bar-inner {
+                gap: 1.5rem;
+            }
+            .trust-stat-value {
+                font-size: 1.5rem;
+            }
+            .trust-divider {
+                display: none;
+            }
+        }
+        /* Section Common */
+        .section {
+            padding: 5rem 2rem;
+            position: relative;
+            z-index: 2;
+        }
+        @media (max-width: 860px) {
+            .section {
+                padding: 3.5rem 1.25rem;
+            }
+        }
+        .section-inner {
+            max-width: var(--container-max);
+            margin: 0 auto;
+        }
+        .section-label {
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--gold-dim);
+            margin-bottom: 0.75rem;
+        }
+        .section-title {
+            font-family: var(--font-heading);
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+        .section-subtitle {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            max-width: 560px;
+            line-height: 1.7;
+        }
+        .section-header {
+            text-align: center;
+            margin-bottom: 3.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .section-header .section-subtitle {
+            text-align: center;
+        }
+        /* Coverage Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+        .coverage-card {
+            background: var(--surface);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            padding: 2rem 1.75rem;
+            transition: all 0.45s var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+            cursor: default;
+        }
+        .coverage-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold-dim), transparent);
+            opacity: 0;
+            transition: opacity 0.45s;
+        }
+        .coverage-card:hover {
+            border-color: var(--glass-border-hover);
+            box-shadow: var(--shadow-card), 0 0 40px rgba(201, 169, 110, 0.06);
+            transform: translateY(-4px);
+        }
+        .coverage-card:hover::before {
+            opacity: 1;
+        }
+        .coverage-card-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: var(--radius-sm);
+            background: var(--gold-soft);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            margin-bottom: 1.25rem;
+        }
+        .coverage-card h3 {
+            font-family: var(--font-heading);
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.01em;
+        }
+        .coverage-card p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+        /* Flagship Section */
+        .flagship-section {
+            background: radial-gradient(ellipse at center top, rgba(201, 169, 110, 0.06) 0%, transparent 60%);
+            position: relative;
+            z-index: 2;
+        }
+        .flagship-card {
+            background: var(--surface-elevated);
+            border: 1px solid rgba(201, 169, 110, 0.18);
+            border-radius: var(--radius-xl);
+            padding: 3rem 2.5rem;
+            box-shadow: var(--shadow-elevated), var(--shadow-glow);
+            position: relative;
+            overflow: hidden;
+        }
+        .flagship-card::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -30%;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(201, 169, 110, 0.07) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        @media (max-width: 860px) {
+            .flagship-card {
+                padding: 2rem 1.5rem;
+            }
+        }
+        .flagship-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: var(--gold);
+            color: #1a1a1a;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 0.35rem 1rem;
+            border-radius: 50px;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            margin-bottom: 1.25rem;
+        }
+        .flagship-title {
+            font-family: var(--font-heading);
+            font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.75rem;
+        }
+        .flagship-desc {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            line-height: 1.7;
+            margin-bottom: 2rem;
+        }
+        .flagship-includes {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 0.75rem;
+            margin-bottom: 2rem;
+        }
+        .flagship-include-item {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-size: 0.9rem;
+            color: var(--text-primary);
+            padding: 0.6rem 0;
+        }
+        .flagship-include-check {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--gold-soft);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 0.65rem;
+            color: var(--gold);
+        }
+        /* How It Works */
+        .steps-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 2rem;
+            counter-reset: step;
+        }
+        .step-card {
+            position: relative;
+            padding: 2rem 1.5rem;
+            background: var(--surface);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            transition: all 0.4s var(--transition-smooth);
+        }
+        .step-card:hover {
+            border-color: var(--glass-border-hover);
+            box-shadow: var(--shadow-card);
+        }
+        .step-number {
+            font-family: var(--font-heading);
+            font-size: 3.5rem;
+            font-weight: 600;
+            color: rgba(201, 169, 110, 0.15);
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            line-height: 1;
+            pointer-events: none;
+        }
+        .step-card h3 {
+            font-family: var(--font-heading);
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        .step-card p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+        /* Testimonials */
+        .testimonials-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        .testimonial-card {
+            background: var(--surface);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            padding: 2rem 1.75rem;
+            transition: all 0.4s var(--transition-smooth);
+        }
+        .testimonial-card:hover {
+            border-color: var(--glass-border-hover);
+            box-shadow: var(--shadow-card);
+        }
+        .testimonial-stars {
+            color: var(--gold);
+            font-size: 0.9rem;
+            letter-spacing: 0.1em;
+            margin-bottom: 1rem;
+        }
+        .testimonial-text {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            font-style: italic;
+            margin-bottom: 1.25rem;
+        }
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .testimonial-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #3a3a4a, #2a2a38);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: var(--gold-light);
+            flex-shrink: 0;
+        }
+        /* PLACEHOLDER: Replace testimonial-avatar backgrounds with actual client photos */
+        .testimonial-name {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        .testimonial-role {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+        /* CTA Section */
+        .cta-section {
+            position: relative;
+            z-index: 2;
+            padding: 5rem 2rem;
+            text-align: center;
+        }
+        .cta-card {
+            max-width: 700px;
+            margin: 0 auto;
+            background: var(--surface-elevated);
+            border: 1px solid rgba(201, 169, 110, 0.2);
+            border-radius: var(--radius-xl);
+            padding: 3.5rem 2.5rem;
+            box-shadow: var(--shadow-elevated), var(--shadow-glow);
+            position: relative;
+            overflow: hidden;
+        }
+        .cta-card::before {
+            content: '';
+            position: absolute;
+            top: -30%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(201, 169, 110, 0.08) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        @media (max-width: 860px) {
+            .cta-card {
+                padding: 2.5rem 1.5rem;
+            }
+        }
+        .cta-form {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            justify-content: center;
+            margin-top: 1.5rem;
+        }
+        .cta-input {
+            flex: 1;
+            min-width: 200px;
+            padding: 0.85rem 1.2rem;
+            border-radius: 50px;
+            border: 1px solid var(--glass-border);
+            background: rgba(255, 255, 255, 0.03);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            transition: all 0.35s var(--transition-smooth);
+            outline: none;
+        }
+        .cta-input:focus {
+            border-color: var(--gold-dim);
+            box-shadow: 0 0 0 3px rgba(201, 169, 110, 0.08);
+            background: rgba(255, 255, 255, 0.05);
+        }
+        .cta-input::placeholder {
+            color: var(--text-muted);
+        }
+        /* Footer */
+        .footer {
+            border-top: 1px solid var(--glass-border);
+            padding: 4rem 2rem 2rem;
+            position: relative;
+            z-index: 2;
+            background: var(--base-deep);
+        }
+        .footer-inner {
+            max-width: var(--container-max);
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 2.5rem;
+        }
+        @media (max-width: 860px) {
+            .footer-inner {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        @media (max-width: 500px) {
+            .footer-inner {
+                grid-template-columns: 1fr;
+            }
+        }
+        .footer-col h4 {
+            font-family: var(--font-heading);
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            letter-spacing: -0.01em;
+        }
+        .footer-col ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        .footer-col ul li a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: color 0.3s;
+        }
+        .footer-col ul li a:hover {
+            color: var(--text-primary);
+        }
+        .footer-bottom {
+            max-width: var(--container-max);
+            margin: 2rem auto 0;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--glass-border);
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+        /* Reveal animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s var(--transition-smooth), transform 0.7s var(--transition-smooth);
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .reveal-delay-1 {
+            transition-delay: 0.1s;
+        }
+        .reveal-delay-2 {
+            transition-delay: 0.2s;
+        }
+        .reveal-delay-3 {
+            transition-delay: 0.3s;
+        }
+        .reveal-delay-4 {
+            transition-delay: 0.4s;
+        }
+        /* Skip to content */
+        .skip-link {
+            position: absolute;
+            top: -100px;
+            left: 16px;
+            background: var(--gold);
+            color: #1a1a1a;
+            padding: 0.6rem 1.2rem;
+            border-radius: 50px;
+            z-index: 9999;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-decoration: none;
+            transition: top 0.3s;
+        }
+        .skip-link:focus {
+            top: 16px;
+        }
+        /* Focus styles */
+        :focus-visible {
+            outline: 2px solid var(--gold);
+            outline-offset: 3px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+    <canvas id="particle-canvas" aria-hidden="true"></canvas>
+
+    <!-- Navigation -->
+    <nav class="nav" id="nav" role="navigation" aria-label="Main navigation">
+        <a href="#" class="nav-logo" aria-label="[Company Name] Home">
+            <span class="nav-logo-mark">P</span>
+            <!-- PLACEHOLDER: Replace "P" mark with company logo image -->
+            <span>[Company Name]</span>
+        </a>
+        <ul class="nav-links" id="navLinks" role="menubar">
+            <li role="none"><a href="#coverage" role="menuitem">Coverage</a></li>
+            <li role="none"><a href="#flagship" role="menuitem">Flagship Plan</a></li>
+            <li role="none"><a href="#how-it-works" role="menuitem">How It Works</a></li>
+            <li role="none"><a href="#testimonials" role="menuitem">Testimonials</a></li>
+            <li role="none"><a href="#cta" class="nav-cta mobile-only" role="menuitem">Get Protected</a></li>
+        </ul>
+        <a href="#cta" class="nav-cta desktop-only">Get Protected</a>
+        <button class="nav-mobile-toggle" id="navMobileToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+
+    <!-- Main Content -->
+    <main id="main-content">
+        <!-- Hero Section -->
+        <section class="hero" id="hero" aria-labelledby="hero-title">
+            <div class="hero-bg-glow g1" aria-hidden="true"></div>
+            <div class="hero-bg-glow g2" aria-hidden="true"></div>
+            <div class="hero-inner">
+                <div class="hero-content">
+                    <div class="hero-badge reveal">
+                        <span class="hero-badge-dot" aria-hidden="true"></span> All-in-One Protection
+                    </div>
+                    <h1 class="hero-title reveal reveal-delay-1" id="hero-title">
+                        Complete family protection, <em>simplified</em>.
+                    </h1>
+                    <p class="hero-subtitle reveal reveal-delay-2">
+                        One premium policy that covers life, funeral expenses, income loss, mortgage obligations, and your family's lasting legacy — all in a single, dignified plan.
+                    </p>
+                    <div class="hero-actions reveal reveal-delay-3">
+                        <a href="#cta" class="btn btn-primary btn-magnetic" data-magnetic>Get Your Quote <span aria-hidden="true">→</span></a>
+                        <a href="#flagship" class="btn btn-ghost">Explore the Plan</a>
+                    </div>
+                </div>
+                <div class="hero-visual reveal reveal-delay-2" aria-hidden="true">
+                    <div class="hero-card-stack">
+                        <div class="hero-card card-back"></div>
+                        <div class="hero-card card-front">
+                            <span class="hero-card-badge">Flagship Bundle</span>
+                            <div class="hero-card-icon">🛡️</div>
+                            <!-- PLACEHOLDER: Replace emoji icon with custom SVG shield icon -->
+                            <h3 class="hero-card-title">Complete Protection Plan</h3>
+                            <ul class="hero-card-features">
+                                <li>Life Insurance Coverage</li>
+                                <li>Funeral & Burial Protection</li>
+                                <li>Income Replacement</li>
+                                <li>Mortgage Safeguard</li>
+                                <li>Hospital Cash Assistance</li>
+                                <li>Accidental Death Benefit</li>
+                                <li>Legacy & Family Protection</li>
+                            </ul>
+                        </div>
+                        <span class="floating-badge fb1">✓ Instant Quote</span>
+                        <span class="floating-badge fb2">★ Top-Rated</span>
+                        <span class="floating-badge fb3">🔒 No Medical Exam*</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Trust Bar -->
+        <div class="trust-bar" aria-label="Trust indicators">
+            <div class="trust-bar-inner">
+                <div class="trust-stat reveal">
+                    <div class="trust-stat-value" data-count="250">0</div>
+                    <div class="trust-stat-label">Billion in Assets</div>
+                </div>
+                <div class="trust-divider" aria-hidden="true"></div>
+                <div class="trust-stat reveal reveal-delay-1">
+                    <div class="trust-stat-value" data-count="4">0</div>
+                    <div class="trust-stat-label">Million+ Families Protected</div>
+                </div>
+                <div class="trust-divider" aria-hidden="true"></div>
+                <div class="trust-stat reveal reveal-delay-2">
+                    <div class="trust-stat-value" data-count="98">0</div>
+                    <div class="trust-stat-label">% Claims Approval Rate</div>
+                </div>
+                <div class="trust-divider" aria-hidden="true"></div>
+                <div class="trust-stat reveal reveal-delay-3">
+                    <div class="trust-stat-value" data-count="85">0</div>
+                    <div class="trust-stat-label">Years of Trust</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Coverage Section -->
+        <section class="section" id="coverage" aria-labelledby="coverage-title">
+            <div class="section-inner">
+                <div class="section-header reveal">
+                    <span class="section-label">Comprehensive Coverage</span>
+                    <h2 class="section-title" id="coverage-title">Protection for every chapter of life.</h2>
+                    <p class="section-subtitle">From life's everyday moments to its most challenging ones, our coverage ecosystem ensures you and your loved ones are never left vulnerable.</p>
+                </div>
+                <div class="cards-grid">
+                    <article class="coverage-card reveal" aria-labelledby="cov1">
+                        <div class="coverage-card-icon" aria-hidden="true">💙</div>
+                        <!-- PLACEHOLDER: Replace emoji with custom SVG icon -->
+                        <h3 id="cov1">Life Insurance</h3>
+                        <p>Comprehensive term and permanent life coverage designed to protect your family's financial future with dignity and security.</p>
+                    </article>
+                    <article class="coverage-card reveal reveal-delay-1" aria-labelledby="cov2">
+                        <div class="coverage-card-icon" aria-hidden="true">🕊️</div>
+                        <h3 id="cov2">Funeral & Burial Coverage</h3>
+                        <p>Ensure your family is never burdened with final expenses. Dignified coverage that handles funeral costs, burial arrangements, and related expenses.</p>
+                    </article>
+                    <article class="coverage-card reveal reveal-delay-2" aria-labelledby="cov3">
+                        <div class="coverage-card-icon" aria-hidden="true">🏠</div>
+                        <h3 id="cov3">Mortgage Protection</h3>
+                        <p>Safeguard your home against the unexpected. If something happens to you, your mortgage is covered — your family stays in the home you built together.</p>
+                    </article>
+                    <article class="coverage-card reveal reveal-delay-3" aria-labelledby="cov4">
+                        <div class="coverage-card-icon" aria-hidden="true">💼</div>
+                        <h3 id="cov4">Income Protection</h3>
+                        <p>Replace lost income during disability or critical illness. Your family's lifestyle, education plans, and daily needs remain secure.</p>
+                    </article>
+                    <article class="coverage-card reveal" aria-labelledby="cov5">
+                        <div class="coverage-card-icon" aria-hidden="true">🏥</div>
+                        <h3 id="cov5">Hospital Cash Assistance</h3>
+                        <p>Receive direct cash benefits for each day of hospitalization. Cover out-of-pocket costs without financial strain during recovery.</p>
+                    </article>
+                    <article class="coverage-card reveal reveal-delay-1" aria-labelledby="cov6">
+                        <div class="coverage-card-icon" aria-hidden="true">⚡</div>
+                        <h3 id="cov6">Accidental Death Coverage</h3>
+                        <p>Additional protection that provides enhanced benefits in the case of accidental death — because the unexpected deserves extra preparedness.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Flagship Product Section -->
+        <section class="section flagship-section" id="flagship" aria-labelledby="flagship-title">
+            <div class="section-inner">
+                <div class="flagship-card reveal">
+                    <span class="flagship-badge">★ Flagship Product</span>
+                    <h2 class="flagship-title" id="flagship-title">The Complete Protection Plan.</h2>
+                    <p class="flagship-desc">Our all-in-one bundle combines every major coverage type into a single, elegantly structured policy. No gaps. No confusion. Just complete peace of mind for your entire family — at a premium that respects your budget.</p>
+                    <div class="flagship-includes">
+                        <div class="flagship-include-item"><span class="flagship-include-check">✓</span> Life Insurance</div>
+                        <div class="flagship-include-item"><span class="flagship-include-check">✓</span> Funeral Coverage</div>
+                        <div class="flagship-include-item"><span class="flagship-include-check">✓</span> Mortgage Protection</div>
+                        <div class="flagship-include-item"><span class="flagship-include-check">✓</span> Income Replacement</div>
+                        <div class="flagship-include-item"><span class="flagship-include-check">✓</span> Hospital Cash</div>
+                        <div class="flagship-include-item"><span class="flagship-include-check">✓</span> Accidental Death</div>
+                        <div class="flagship-include-item"><span class="flagship-include-check">✓</span> Legacy Planning</div>
+                        <div class="flagship-include-item"><span class="flagship-include-check">✓</span> Emergency Protection</div>
+                        <div class="flagship-include-item"><span class="flagship-include-check">✓</span> Family Safeguard</div>
+                        <div class="flagship-include-item"><span class="flagship-include-check">✓</span> 24/7 Support</div>
+                    </div>
+                    <a href="#cta" class="btn btn-primary btn-magnetic" data-magnetic>Get Your Personalized Quote <span aria-hidden="true">→</span></a>
+                    <p style="font-size:0.78rem;color:var(--text-muted);margin-top:0.75rem;">*Available in most states. Terms and conditions apply.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works -->
+        <section class="section" id="how-it-works" aria-labelledby="how-title">
+            <div class="section-inner">
+                <div class="section-header reveal">
+                    <span class="section-label">Simple Process</span>
+                    <h2 class="section-title" id="how-title">Protection in three simple steps.</h2>
+                    <p class="section-subtitle">We've removed the complexity from getting protected. No medical exams, no endless paperwork — just dignified coverage, quickly.</p>
+                </div>
+                <div class="steps-row">
+                    <div class="step-card reveal" aria-labelledby="step1">
+                        <span class="step-number" aria-hidden="true">01</span>
+                        <h3 id="step1">Request Your Quote</h3>
+                        <p>Fill out our simple form or call us directly. In under 3 minutes, we'll have the information needed to prepare your personalized protection package.</p>
+                    </div>
+                    <div class="step-card reveal reveal-delay-1" aria-labelledby="step2">
+                        <span class="step-number" aria-hidden="true">02</span>
+                        <h3 id="step2">Review Your Options</h3>
+                        <p>A licensed protection specialist will walk you through your customized plan — answering every question with clarity, patience, and respect.</p>
+                    </div>
+                    <div class="step-card reveal reveal-delay-2" aria-labelledby="step3">
+                        <span class="step-number" aria-hidden="true">03</span>
+                        <h3 id="step3">Rest Easy, Protected</h3>
+                        <p>Once enrolled, your coverage activates promptly. You gain instant peace of mind knowing your family's future is secured — today, tomorrow, and for decades to come.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section class="section" id="testimonials" aria-labelledby="testimonials-title">
+            <div class="section-inner">
+                <div class="section-header reveal">
+                    <span class="section-label">Trusted by Families</span>
+                    <h2 class="section-title" id="testimonials-title">Real stories from protected families.</h2>
+                </div>
+                <div class="testimonials-row">
+                    <div class="testimonial-card reveal" aria-label="Testimonial from Sarah M.">
+                        <div class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</div>
+                        <p class="testimonial-text">"After losing my father, I saw how important proper planning is. [Company Name] made it so easy to protect my own family. The all-in-one plan gave us coverage I didn't even know we needed. I sleep better knowing we're protected."</p>
+                        <div class="testimonial-author">
+                            <div class="testimonial-avatar" aria-hidden="true">SM</div>
+                            <!-- PLACEHOLDER: Replace with actual client photo -->
+                            <div>
+                                <div class="testimonial-name">Sarah M.</div>
+                                <div class="testimonial-role">Mother of Three, Policyholder since 2019</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card reveal reveal-delay-1" aria-label="Testimonial from James R.">
+                        <div class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</div>
+                        <p class="testimonial-text">"I'm a planner by nature, but insurance always felt overwhelming. The team at [Company Name] treated me with such respect and clarity. The flagship bundle covers everything — my mortgage, my family's income, even final expenses. Incredible value."</p>
+                        <div class="testimonial-author">
+                            <div class="testimonial-avatar" aria-hidden="true">JR</div>
+                            <!-- PLACEHOLDER: Replace with actual client photo -->
+                            <div>
+                                <div class="testimonial-name">James R.</div>
+                                <div class="testimonial-role">Small Business Owner, Policyholder since 2021</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card reveal reveal-delay-2" aria-label="Testimonial from Maria and David L.">
+                        <div class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</div>
+                        <p class="testimonial-text">"We compared over a dozen providers. No one offered the completeness of [Company Name]'s all-in-one plan. It's not just insurance — it's a comprehensive protection strategy. We feel like we have a real partner in our family's future."</p>
+                        <div class="testimonial-author">
+                            <div class="testimonial-avatar" aria-hidden="true">ML</div>
+                            <!-- PLACEHOLDER: Replace with actual client photo -->
+                            <div>
+                                <div class="testimonial-name">Maria & David L.</div>
+                                <div class="testimonial-role">Homeowners, Policyholders since 2020</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta-section" id="cta" aria-labelledby="cta-title">
+            <div class="cta-card reveal">
+                <span class="section-label">Start Today</span>
+                <h2 class="section-title" id="cta-title" style="margin-bottom:0.5rem;">Protect what matters most.</h2>
+                <p class="section-subtitle" style="margin:0 auto 0.5rem;">Enter your email or phone number below, and a dedicated protection specialist will prepare your complimentary, no-obligation quote within hours.</p>
+                <form class="cta-form" id="leadForm" aria-label="Request a protection quote">
+                    <input type="email" class="cta-input" placeholder="Your email address" required aria-required="true" aria-label="Email address">
+                    <input type="tel" class="cta-input" placeholder="Phone number (optional)" aria-label="Phone number">
+                    <button type="submit" class="btn btn-primary btn-magnetic" data-magnetic>Get My Free Quote <span aria-hidden="true">→</span></button>
+                </form>
+                <p style="font-size:0.75rem;color:var(--text-muted);margin-top:1rem;">We respect your privacy. No spam, no pressure — just dignified protection guidance.</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+        <div class="footer-inner">
+            <div class="footer-col">
+                <h4>[Company Name]</h4>
+                <p style="font-size:0.85rem;color:var(--text-muted);line-height:1.7;">Protecting families with dignity and comprehensive coverage for over 85 years. All-in-one protection plans designed for modern life.</p>
+                <!-- PLACEHOLDER: Replace company description with actual brand copy -->
+            </div>
+            <div class="footer-col">
+                <h4>Coverage</h4>
+                <ul>
+                    <li><a href="#coverage">Life Insurance</a></li>
+                    <li><a href="#coverage">Funeral Coverage</a></li>
+                    <li><a href="#coverage">Mortgage Protection</a></li>
+                    <li><a href="#coverage">Income Protection</a></li>
+                    <li><a href="#flagship">Flagship Bundle</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Press</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">Claims</a></li>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2026 [Company Name]. All rights reserved. | Licensed & regulated. Policy terms apply.</span>
+            <span>📞 1-800-PROTECT</span>
+            <!-- PLACEHOLDER: Replace phone number with actual company contact -->
+        </div>
+    </footer>
+
+    <script>
+        (function() {
+            // ─────────────────────────────────────
+            // Particle System
+            // ─────────────────────────────────────
+            const canvas = document.getElementById('particle-canvas');
+            const ctx = canvas.getContext('2d');
+            let particles = [];
+            const PARTICLE_COUNT = 50;
+            let animFrame;
+            let canvasW, canvasH;
+
+            function resizeCanvas() {
+                canvasW = canvas.width = window.innerWidth;
+                canvasH = canvas.height = window.innerHeight;
+            }
+            resizeCanvas();
+            window.addEventListener('resize', () => {
+                resizeCanvas();
+                initParticles();
+            });
+
+            function initParticles() {
+                particles = [];
+                for (let i = 0; i < PARTICLE_COUNT; i++) {
+                    particles.push({
+                        x: Math.random() * canvasW,
+                        y: Math.random() * canvasH,
+                        radius: Math.random() * 1.5 + 0.4,
+                        speedY: Math.random() * 0.3 + 0.1,
+                        speedX: (Math.random() - 0.5) * 0.2,
+                        opacity: Math.random() * 0.4 + 0.1,
+                        pulse: Math.random() * Math.PI * 2,
+                        pulseSpeed: Math.random() * 0.015 + 0.005,
+                    });
+                }
+            }
+            initParticles();
+
+            function drawParticles() {
+                ctx.clearRect(0, 0, canvasW, canvasH);
+                for (const p of particles) {
+                    p.y -= p.speedY;
+                    p.x += p.speedX;
+                    p.pulse += p.pulseSpeed;
+                    const alpha = p.opacity + Math.sin(p.pulse) * 0.15;
+                    if (p.y < -10) p.y = canvasH + 10;
+                    if (p.x < -10) p.x = canvasW + 10;
+                    if (p.x > canvasW + 10) p.x = -10;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(201,169,110,${Math.max(0.02, Math.min(0.5, alpha))})`;
+                    ctx.fill();
+                }
+                animFrame = requestAnimationFrame(drawParticles);
+            }
+            drawParticles();
+
+            // ─────────────────────────────────────
+            // Scroll Progress Bar
+            // ─────────────────────────────────────
+            const scrollProgress = document.getElementById('scrollProgress');
+            function updateScrollProgress() {
+                const scrollTop = window.scrollY;
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+                scrollProgress.style.width = progress + '%';
+            }
+            window.addEventListener('scroll', updateScrollProgress, { passive: true });
+
+            // ─────────────────────────────────────
+            // Navigation Scroll Effect
+            // ─────────────────────────────────────
+            const nav = document.getElementById('nav');
+            function updateNav() {
+                if (window.scrollY > 40) {
+                    nav.classList.add('scrolled');
+                } else {
+                    nav.classList.remove('scrolled');
+                }
+            }
+            window.addEventListener('scroll', updateNav, { passive: true });
+            updateNav();
+
+            // ─────────────────────────────────────
+            // Mobile Nav Toggle
+            // ─────────────────────────────────────
+            const navMobileToggle = document.getElementById('navMobileToggle');
+            const navLinks = document.getElementById('navLinks');
+            navMobileToggle.addEventListener('click', () => {
+                const isActive = navLinks.classList.toggle('active');
+                navMobileToggle.classList.toggle('active');
+                navMobileToggle.setAttribute('aria-expanded', isActive);
+            });
+            // Close mobile nav when a link is clicked
+            navLinks.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    navLinks.classList.remove('active');
+                    navMobileToggle.classList.remove('active');
+                    navMobileToggle.setAttribute('aria-expanded', 'false');
+                });
+            });
+
+            // ─────────────────────────────────────
+            // Intersection Observer for Reveal Animations
+            // ─────────────────────────────────────
+            const revealElements = document.querySelectorAll('.reveal');
+            const observerOptions = { threshold: 0.18, rootMargin: '0px 0px -40px 0px' };
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        revealObserver.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+            revealElements.forEach(el => revealObserver.observe(el));
+
+            // ─────────────────────────────────────
+            // Count-Up Animation for Trust Stats
+            // ─────────────────────────────────────
+            const countElements = document.querySelectorAll('[data-count]');
+            const countObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const el = entry.target;
+                        const target = parseInt(el.getAttribute('data-count'), 10);
+                        const suffix = target >= 100 ? '+' : target === 4 ? 'M+' : target === 98 ? '%' : '+';
+                        const duration = 1800;
+                        const startTime = performance.now();
+                        const startVal = 0;
+
+                        function updateCount(now) {
+                            const elapsed = now - startTime;
+                            const progress = Math.min(elapsed / duration, 1);
+                            const eased = 1 - Math.pow(1 - progress, 3);
+                            const current = Math.round(startVal + (target - startVal) * eased);
+                            el.textContent = current + (progress >= 1 ? suffix : '');
+                            if (progress < 1) {
+                                requestAnimationFrame(updateCount);
+                            }
+                        }
+                        requestAnimationFrame(updateCount);
+                        countObserver.unobserve(el);
+                    }
+                });
+            }, { threshold: 0.6 });
+            countElements.forEach(el => countObserver.observe(el));
+
+            // ─────────────────────────────────────
+            // Magnetic Button Effect
+            // ─────────────────────────────────────
+            const magneticButtons = document.querySelectorAll('[data-magnetic]');
+            magneticButtons.forEach(btn => {
+                btn.addEventListener('mousemove', (e) => {
+                    const rect = btn.getBoundingClientRect();
+                    const x = e.clientX - rect.left - rect.width / 2;
+                    const y = e.clientY - rect.top - rect.height / 2;
+                    const strength = 0.3;
+                    const moveX = x * strength;
+                    const moveY = y * strength;
+                    btn.style.transform = `translate(${moveX}px, ${moveY}px)`;
+                });
+                btn.addEventListener('mouseleave', () => {
+                    btn.style.transform = 'translate(0, 0)';
+                });
+                btn.addEventListener('focus', () => {
+                    btn.style.transform = 'translate(0, -2px)';
+                });
+                btn.addEventListener('blur', () => {
+                    btn.style.transform = 'translate(0, 0)';
+                });
+            });
+
+            // ─────────────────────────────────────
+            // Lead Form Submission
+            // ─────────────────────────────────────
+            const leadForm = document.getElementById('leadForm');
+            leadForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const emailInput = leadForm.querySelector('input[type="email"]');
+                const phoneInput = leadForm.querySelector('input[type="tel"]');
+                const submitBtn = leadForm.querySelector('button[type="submit"]');
+                const originalText = submitBtn.textContent;
+                // Basic validation
+                if (!emailInput.value.trim() || !emailInput.checkValidity()) {
+                    emailInput.style.borderColor = '#e05555';
+                    emailInput.focus();
+                    setTimeout(() => { emailInput.style.borderColor = ''; }, 2000);
+                    return;
+                }
+                // Simulate submission
+                submitBtn.textContent = 'Processing...';
+                submitBtn.disabled = true;
+                submitBtn.style.opacity = '0.7';
+                setTimeout(() => {
+                    submitBtn.textContent = '✓ Quote Request Received!';
+                    submitBtn.style.background = 'linear-gradient(135deg, #4a9e6b, #5cb878)';
+                    submitBtn.style.color = '#fff';
+                    leadForm.reset();
+                    setTimeout(() => {
+                        submitBtn.textContent = originalText;
+                        submitBtn.disabled = false;
+                        submitBtn.style.opacity = '1';
+                        submitBtn.style.background = '';
+                        submitBtn.style.color = '';
+                    }, 3000);
+                }, 1200);
+                // PLACEHOLDER: Replace simulated submission with actual form endpoint integration
+            });
+
+            // ─────────────────────────────────────
+            // Parallax on Hero Glows (mouse & scroll)
+            // ─────────────────────────────────────
+            const glow1 = document.querySelector('.hero-bg-glow.g1');
+            const glow2 = document.querySelector('.hero-bg-glow.g2');
+            let mouseX = 0,
+                mouseY = 0;
+            document.addEventListener('mousemove', (e) => {
+                mouseX = (e.clientX / window.innerWidth - 0.5) * 30;
+                mouseY = (e.clientY / window.innerHeight - 0.5) * 30;
+                if (glow1 && glow2) {
+                    glow1.style.transform = `translate(${mouseX * 1.2}px, ${mouseY * 1.2}px)`;
+                    glow2.style.transform = `translate(${-mouseX * 0.8}px, ${-mouseY * 0.8}px)`;
+                }
+            }, { passive: true });
+            window.addEventListener('scroll', () => {
+                const scrollY = window.scrollY;
+                if (glow1) glow1.style.marginTop = scrollY * 0.04 + 'px';
+                if (glow2) glow2.style.marginTop = -scrollY * 0.03 + 'px';
+            }, { passive: true });
+
+            // ─────────────────────────────────────
+            // Hero Card Stack subtle parallax tilt
+            // ─────────────────────────────────────
+            const heroCardStack = document.querySelector('.hero-card-stack');
+            if (heroCardStack) {
+                heroCardStack.addEventListener('mousemove', (e) => {
+                    const rect = heroCardStack.getBoundingClientRect();
+                    const x = (e.clientX - rect.left) / rect.width - 0.5;
+                    const y = (e.clientY - rect.top) / rect.height - 0.5;
+                    const frontCard = heroCardStack.querySelector('.card-front');
+                    const backCard = heroCardStack.querySelector('.card-back');
+                    if (frontCard) {
+                        frontCard.style.transform =
+                            `rotateY(${x * 8}deg) rotateX(${-y * 6}deg) translateZ(0px)`;
+                    }
+                    if (backCard) {
+                        backCard.style.transform =
+                            `rotateY(${x * 10 + 6}deg) rotateX(${-y * 8 - 3}deg) translateZ(-20px) scale(0.92)`;
+                    }
+                });
+                heroCardStack.addEventListener('mouseleave', () => {
+                    const frontCard = heroCardStack.querySelector('.card-front');
+                    const backCard = heroCardStack.querySelector('.card-back');
+                    if (frontCard) frontCard.style.transform = '';
+                    if (backCard) backCard.style.transform =
+                        'rotateY(6deg) rotateX(-3deg) translateZ(-20px) scale(0.92)';
+                });
+            }
+
+            // ─────────────────────────────────────
+            // Log readiness
+            // ─────────────────────────────────────
+            console.log('%c[Company Name] %cPremium Protection Experience Ready',
+                'color:#c9a96e;font-weight:700;', 'color:#f0ede8;');
+            // PLACEHOLDER: Replace console log branding with actual company name
+        })();
+    </script>
+</body>
+</html>
